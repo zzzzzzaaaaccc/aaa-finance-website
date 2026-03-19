@@ -7,869 +7,331 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
-  --navy: #0D1F3C;
-  --navy-deep: #070F1E;
-  --navy-mid: #162847;
-  --gold: #B8963E;
-  --gold-light: #D4AF6A;
-  --gold-pale: #F0E4C8;
-  --slate: #F4F6F9;
-  --white: #FFFFFF;
-  --text: #0D1F3C;
-  --text-mid: #4A5C73;
-  --text-muted: #8A9AB0;
+  --navy: #0D1F3C; --navy-deep: #070F1E; --navy-mid: #162847;
+  --gold: #B8963E; --gold-light: #D4AF6A; --gold-pale: #F0E4C8;
+  --slate: #F4F6F9; --white: #FFFFFF;
+  --text: #0D1F3C; --text-mid: #4A5C73; --text-muted: #8A9AB0;
   --border: rgba(13,31,60,0.09);
 }
-
 html { scroll-behavior: smooth; }
 body { font-family: 'Outfit', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
 
-/* ── NAV ── */
+/* NAV */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  height: 76px;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 6%;
-  background: rgba(7, 15, 30, 0.94);
-  backdrop-filter: blur(16px);
+  height: 76px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%;
+  background: rgba(7,15,30,0.95); backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(184,150,62,0.15);
 }
-
-.logo {
-  display: flex; align-items: center; gap: 11px;
-  text-decoration: none;
-}
-
+.logo { display: flex; align-items: center; gap: 11px; text-decoration: none; }
 .logo-mark {
-  width: 38px; height: 38px;
-  border: 1.5px solid var(--gold);
-  border-radius: 6px;
+  width: 38px; height: 38px; border: 1.5px solid var(--gold); border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px; font-weight: 700;
-  color: var(--gold);
-  letter-spacing: -1px;
+  font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; color: var(--gold);
 }
-
-.logo-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px; font-weight: 600;
-  color: var(--white);
-  line-height: 1.15;
-}
-
-.logo-text small {
-  display: block;
-  font-family: 'Outfit', sans-serif;
-  font-size: 10px; font-weight: 400;
-  color: rgba(255,255,255,0.4);
-  letter-spacing: 1.5px; text-transform: uppercase;
-}
-
-.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-
-.nav-links a {
-  color: rgba(255,255,255,0.72);
-  text-decoration: none; font-size: 14px; font-weight: 400;
-  transition: color 0.2s;
-}
-
+.logo-text { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--white); line-height: 1.15; }
+.logo-text small { display: block; font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.4); letter-spacing: 1.5px; text-transform: uppercase; }
+.nav-right { display: flex; align-items: center; gap: 28px; }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 14px; transition: color 0.2s; }
 .nav-links a:hover { color: var(--gold-light); }
-
 .nav-cta {
-  background: transparent !important;
-  border: 1px solid var(--gold) !important;
-  color: var(--gold) !important;
-  padding: 9px 22px !important;
-  border-radius: 3px !important;
-  font-weight: 500 !important;
-  transition: background 0.2s, color 0.2s !important;
+  background: transparent; border: 1px solid var(--gold); color: var(--gold) !important;
+  padding: 9px 20px; border-radius: 3px; font-weight: 500 !important; transition: background 0.2s, color 0.2s !important;
 }
+.nav-cta:hover { background: var(--gold) !important; color: var(--navy-deep) !important; }
 
-.nav-cta:hover {
-  background: var(--gold) !important;
-  color: var(--navy-deep) !important;
-}
-
-/* ── HERO ── */
-.hero {
-  min-height: 100vh;
-  background: var(--navy-deep);
+/* LANGUAGE TOGGLE */
+.lang-toggle {
   display: flex; align-items: center;
-  padding: 120px 6% 80px;
-  position: relative; overflow: hidden;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(184,150,62,0.3);
+  border-radius: 20px; padding: 3px;
+  gap: 0; cursor: pointer;
+}
+.lang-btn {
+  padding: 5px 14px; border-radius: 16px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+  border: none; background: transparent; cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  transition: all 0.25s;
+}
+.lang-btn.active {
+  background: var(--gold); color: var(--navy-deep);
 }
 
-.hero-lines {
-  position: absolute; inset: 0; pointer-events: none;
+/* HERO */
+.hero {
+  min-height: 100vh; background: var(--navy-deep);
+  display: flex; align-items: center;
+  padding: 120px 5% 80px; position: relative; overflow: hidden;
 }
-
+.hero-bg-img {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80');
+  background-size: cover; background-position: center; opacity: 0.15; z-index: 0;
+}
+.hero-right-img {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 44%; overflow: hidden; z-index: 0;
+}
+.hero-right-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.38; }
+.hero-right-img::before {
+  content: ''; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to right, var(--navy-deep) 0%, transparent 50%);
+}
+.hero-lines { position: absolute; inset: 0; pointer-events: none; }
 .hero-lines::before {
-  content: '';
-  position: absolute; top: 0; right: 0; bottom: 0; left: 42%;
-  border-left: 1px solid rgba(184,150,62,0.12);
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 42%;
+  border-left: 1px solid rgba(184,150,62,0.1);
 }
-
-.hero-lines::after {
-  content: '';
-  position: absolute;
-  top: 18%; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(184,150,62,0.1), transparent);
-}
-
 .hero-dot-grid {
   position: absolute; inset: 0;
-  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
   background-size: 40px 40px;
   mask-image: radial-gradient(ellipse 70% 70% at 80% 50%, black, transparent);
 }
-
 .hero-content { position: relative; z-index: 1; max-width: 660px; }
-
-.hero-eyebrow {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 32px;
-}
-
-.eyebrow-line {
-  width: 40px; height: 1px;
-  background: var(--gold);
-}
-
-.eyebrow-text {
-  font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--gold);
-}
-
+.hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+.eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+.eyebrow-text { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
 .hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(48px, 6.5vw, 82px);
-  font-weight: 600;
-  color: var(--white);
-  line-height: 1.07;
-  margin-bottom: 28px;
-  letter-spacing: -0.5px;
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 78px);
+  font-weight: 600; color: var(--white); line-height: 1.07; margin-bottom: 24px;
 }
-
-.hero h1 .accent {
-  color: var(--gold-light);
-  font-style: italic;
-}
-
-.hero-sub {
-  font-size: 17px; font-weight: 300; line-height: 1.75;
-  color: rgba(255,255,255,0.55);
-  max-width: 500px; margin-bottom: 44px;
-}
-
-.hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-
+.hero h1 .accent { color: var(--gold-light); font-style: italic; }
+.hero-sub { font-size: 17px; font-weight: 300; line-height: 1.75; color: rgba(255,255,255,0.55); max-width: 500px; margin-bottom: 40px; }
+.hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .btn-gold {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--gold);
-  color: var(--navy-deep);
-  padding: 15px 34px; border-radius: 3px;
-  font-size: 14px; font-weight: 600; letter-spacing: 0.3px;
-  text-decoration: none;
-  transition: background 0.2s, transform 0.15s;
+  background: var(--gold); color: var(--navy-deep);
+  padding: 15px 32px; border-radius: 3px; font-size: 14px; font-weight: 600;
+  text-decoration: none; transition: background 0.2s, transform 0.15s;
 }
-
 .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
-
 .btn-outline {
   display: inline-flex; align-items: center; gap: 10px;
-  border: 1px solid rgba(255,255,255,0.2);
-  color: rgba(255,255,255,0.65);
-  padding: 15px 30px; border-radius: 3px;
-  font-size: 14px; font-weight: 400;
-  text-decoration: none;
-  transition: border-color 0.2s, color 0.2s;
+  border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.65);
+  padding: 15px 28px; border-radius: 3px; font-size: 14px;
+  text-decoration: none; transition: border-color 0.2s, color 0.2s;
 }
-
 .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.hero-trust { position: absolute; bottom: 44px; left: 5%; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.trust-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.38); }
+.trust-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: 0.6; }
 
-.hero-trust {
-  position: absolute; bottom: 48px; left: 6%;
-  display: flex; align-items: center; gap: 32px;
-}
-
-.trust-item {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 12px; color: rgba(255,255,255,0.4);
-  font-weight: 400;
-}
-
-.trust-dot {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: var(--gold); opacity: 0.6;
-}
-
-/* ── STATS ── */
+/* STATS */
 .stats-bar {
-  background: var(--gold);
-  padding: 32px 6%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
+  background: var(--gold); padding: 32px 5%;
+  display: grid; grid-template-columns: repeat(4, 1fr);
 }
-
-.stat-item {
-  text-align: center;
-  position: relative;
-}
-
+.stat-item { text-align: center; position: relative; }
 .stat-item + .stat-item::before {
-  content: '';
-  position: absolute; left: 0; top: 10%; bottom: 10%;
-  width: 1px;
-  background: rgba(13,31,60,0.15);
+  content: ''; position: absolute; left: 0; top: 10%; bottom: 10%;
+  width: 1px; background: rgba(13,31,60,0.15);
+}
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 700; color: var(--navy-deep); line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 12px; font-weight: 500; color: rgba(13,31,60,0.65); }
+
+/* PHOTO STRIP */
+.photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); height: 260px; overflow: hidden; }
+.photo-strip-item { overflow: hidden; position: relative; }
+.photo-strip-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.photo-strip-item:hover img { transform: scale(1.07); }
+.photo-strip-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(7,15,30,0.55), transparent 60%);
+}
+.photo-strip-label {
+  position: absolute; bottom: 16px; left: 16px; z-index: 1;
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-light);
 }
 
-.stat-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 40px; font-weight: 700;
-  color: var(--navy-deep);
-  line-height: 1; margin-bottom: 4px;
-}
-
-.stat-label {
-  font-size: 12px; font-weight: 500;
-  color: rgba(13,31,60,0.65);
-  letter-spacing: 0.3px;
-}
-
-/* ── WHY US ── */
+/* WHY US */
 .why-section {
-  padding: 104px 6%;
-  background: var(--white);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+  padding: 104px 5%; background: var(--white);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
 }
-
-@media (max-width: 860px) {
-  .why-section { grid-template-columns: 1fr; gap: 48px; }
-  .stats-bar { grid-template-columns: repeat(2, 1fr); }
-}
-
-.why-visual {
-  position: relative;
-}
-
-.why-card-stack {
-  position: relative; height: 420px;
-}
-
-.card-bg {
-  position: absolute;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
-
-.card-bg-1 {
-  inset: 32px 0 0 32px;
-  background: var(--navy);
-  border-color: var(--navy);
-}
-
-.card-bg-2 {
-  inset: 16px 16px 16px 16px;
-  background: var(--navy-mid);
-  border-color: var(--navy-mid);
-}
-
+.why-card-stack { position: relative; height: 420px; }
+.card-bg { position: absolute; border-radius: 8px; border: 1px solid var(--border); }
+.card-bg-1 { inset: 32px 0 0 32px; background: var(--navy); border-color: var(--navy); }
+.card-bg-2 { inset: 16px 16px 16px 16px; background: var(--navy-mid); border-color: var(--navy-mid); }
 .card-main {
-  position: absolute;
-  inset: 0 32px 32px 0;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 36px;
-  box-shadow: 0 24px 64px rgba(13,31,60,0.12);
+  position: absolute; inset: 0 32px 32px 0;
+  background: var(--white); border: 1px solid var(--border); border-radius: 8px;
+  padding: 36px; box-shadow: 0 24px 64px rgba(13,31,60,0.12);
 }
-
-.card-main-tag {
-  font-size: 10px; font-weight: 600; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--gold);
-  margin-bottom: 16px;
-}
-
-.card-main h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 26px; font-weight: 600;
-  color: var(--navy);
-  margin-bottom: 20px;
-}
-
-.lender-logos {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 10px; margin-bottom: 24px;
-}
-
-.lender-pill {
-  background: var(--slate);
-  border-radius: 4px;
-  padding: 8px 12px;
-  text-align: center;
-  font-size: 11px; font-weight: 600;
-  color: var(--text-mid);
-  letter-spacing: 0.5px;
-}
-
-.card-rate-row {
-  display: flex; justify-content: space-between; align-items: flex-end;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-
+.card-main-tag { font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.card-main h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--navy); margin-bottom: 20px; }
+.lender-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+.lender-pill { background: var(--slate); border-radius: 4px; padding: 8px 12px; text-align: center; font-size: 11px; font-weight: 600; color: var(--text-mid); }
+.card-rate-row { display: flex; justify-content: space-between; align-items: flex-end; padding-top: 20px; border-top: 1px solid var(--border); }
 .card-rate-label { font-size: 12px; color: var(--text-muted); }
-
-.card-rate-val {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px; font-weight: 700; color: var(--gold);
-  line-height: 1;
-}
-
+.card-rate-val { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1; }
 .card-rate-val sup { font-size: 16px; }
-
 .why-badge {
-  position: absolute;
-  bottom: 20px; right: 0;
-  background: var(--gold);
-  border-radius: 6px;
-  padding: 16px 20px;
-  text-align: center;
-  box-shadow: 0 8px 24px rgba(184,150,62,0.3);
+  position: absolute; bottom: 20px; right: 0;
+  background: var(--gold); border-radius: 6px; padding: 16px 20px;
+  text-align: center; box-shadow: 0 8px 24px rgba(184,150,62,0.3);
 }
-
-.why-badge-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px; font-weight: 700;
-  color: var(--navy-deep);
-  line-height: 1;
-}
-
-.why-badge-label {
-  font-size: 11px; color: rgba(13,31,60,0.65);
-  font-weight: 500; margin-top: 4px;
-}
-
-.why-text {}
-
-.section-eyebrow {
-  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
-}
-
+.why-badge-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--navy-deep); line-height: 1; }
+.why-badge-label { font-size: 11px; color: rgba(13,31,60,0.65); font-weight: 500; margin-top: 4px; }
+.section-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .section-line { width: 32px; height: 1px; background: var(--gold); }
-
-.section-tag-text {
-  font-size: 11px; font-weight: 600; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--gold);
-}
-
-.why-text h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(32px, 4vw, 48px); font-weight: 600;
-  color: var(--navy); line-height: 1.15;
-  margin-bottom: 20px;
-}
-
+.section-tag-text { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.why-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 46px); font-weight: 600; color: var(--navy); line-height: 1.15; margin-bottom: 18px; }
 .why-text h2 em { font-style: italic; color: var(--gold); }
-
-.why-text p {
-  font-size: 15px; color: var(--text-mid); line-height: 1.8;
-  margin-bottom: 36px; font-weight: 300;
-}
-
+.why-text > p { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 32px; font-weight: 300; }
 .feature-list { list-style: none; }
-
-.feature-item {
-  display: flex; align-items: flex-start; gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-}
-
+.feature-item { display: flex; align-items: flex-start; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--border); }
 .feature-item:last-child { border-bottom: none; }
-
-.feature-icon {
-  width: 32px; height: 32px; flex-shrink: 0;
-  background: rgba(184,150,62,0.1);
-  border-radius: 4px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 15px;
-}
-
+.feature-icon { width: 32px; height: 32px; flex-shrink: 0; background: rgba(184,150,62,0.1); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
 .feature-item h4 { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
 .feature-item p { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
 
-/* ── SERVICES ── */
-.services-section {
-  padding: 104px 6%;
-  background: var(--slate);
-}
-
-.section-header { text-align: center; margin-bottom: 60px; }
-
-.section-header h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(32px, 4vw, 50px); font-weight: 600;
-  color: var(--navy); line-height: 1.15; margin-bottom: 14px;
-}
-
+/* SERVICES */
+.services-section { padding: 104px 5%; background: var(--slate); }
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(30px, 4vw, 48px); font-weight: 600; color: var(--navy); line-height: 1.15; margin-bottom: 14px; }
 .section-header h2 em { font-style: italic; color: var(--gold); }
-
 .section-header p { font-size: 15px; color: var(--text-mid); max-width: 520px; margin: 0 auto; line-height: 1.7; }
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 20px;
-}
-
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
 .svc-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 36px 28px;
-  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
-  cursor: default;
+  background: var(--white); border: 1px solid var(--border); border-radius: 6px;
+  padding: 36px 28px; transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
 }
-
-.svc-card:hover {
-  box-shadow: 0 16px 48px rgba(13,31,60,0.1);
-  transform: translateY(-5px);
-  border-color: rgba(184,150,62,0.25);
-}
-
-.svc-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 48px; font-weight: 700;
-  color: rgba(184,150,62,0.15);
-  line-height: 1; margin-bottom: 16px;
-}
-
-.svc-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 21px; font-weight: 600;
-  color: var(--navy); margin-bottom: 10px;
-}
-
-.svc-card p {
-  font-size: 13px; color: var(--text-mid);
-  line-height: 1.7; margin-bottom: 20px;
-}
-
-.svc-link {
-  font-size: 12px; font-weight: 600; letter-spacing: 1px;
-  text-transform: uppercase; color: var(--gold);
-  text-decoration: none;
-  display: flex; align-items: center; gap: 6px;
-  transition: gap 0.2s;
-}
-
+.svc-card:hover { box-shadow: 0 16px 48px rgba(13,31,60,0.1); transform: translateY(-5px); border-color: rgba(184,150,62,0.25); }
+.svc-num { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; color: rgba(184,150,62,0.15); line-height: 1; margin-bottom: 16px; }
+.svc-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+.svc-card p { font-size: 13px; color: var(--text-mid); line-height: 1.7; margin-bottom: 20px; }
+.svc-link { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: gap 0.2s; }
 .svc-link:hover { gap: 10px; }
 
-/* ── CALCULATOR ── */
-.calc-section {
-  padding: 104px 6%;
-  background: var(--navy);
-  position: relative; overflow: hidden;
+/* LIFESTYLE */
+.lifestyle-section {
+  padding: 104px 5%; background: var(--navy);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center;
 }
+.lifestyle-images { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 210px 210px; gap: 12px; }
+.lifestyle-img { overflow: hidden; border-radius: 6px; }
+.lifestyle-img:first-child { grid-row: span 2; }
+.lifestyle-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.lifestyle-img:hover img { transform: scale(1.05); }
+.lifestyle-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.5vw, 42px); font-weight: 600; color: var(--white); line-height: 1.15; margin-bottom: 16px; }
+.lifestyle-text h2 em { font-style: italic; color: var(--gold-light); }
+.lifestyle-text p { font-size: 15px; color: rgba(255,255,255,0.52); line-height: 1.8; margin-bottom: 24px; font-weight: 300; }
 
+/* CALCULATOR */
+.calc-section { padding: 104px 5%; background: var(--navy-deep); position: relative; overflow: hidden; }
 .calc-section::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  content: ''; position: absolute; inset: 0;
   background-image: radial-gradient(rgba(184,150,62,0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
-  pointer-events: none;
+  background-size: 32px 32px; pointer-events: none;
 }
-
-.calc-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 80px; align-items: center;
-  position: relative; z-index: 1;
-}
-
-@media (max-width: 860px) {
-  .calc-layout { grid-template-columns: 1fr; gap: 48px; }
-}
-
-.calc-intro { }
-
-.calc-intro h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(32px, 4vw, 50px); font-weight: 600;
-  color: var(--white); line-height: 1.1; margin-bottom: 18px;
-}
-
+.calc-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+.calc-intro h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 46px); font-weight: 600; color: var(--white); line-height: 1.1; margin-bottom: 16px; }
 .calc-intro h2 em { font-style: italic; color: var(--gold-light); }
-
-.calc-intro p {
-  font-size: 15px; color: rgba(255,255,255,0.5); line-height: 1.8;
-  margin-bottom: 36px; font-weight: 300;
-}
-
+.calc-intro p { font-size: 15px; color: rgba(255,255,255,0.48); line-height: 1.8; margin-bottom: 32px; font-weight: 300; }
 .calc-features { list-style: none; }
-
-.calc-features li {
-  display: flex; align-items: center; gap: 10px;
-  font-size: 14px; color: rgba(255,255,255,0.6);
-  padding: 8px 0;
-}
-
-.calc-features li::before {
-  content: '';
-  width: 16px; height: 1px;
-  background: var(--gold);
-  flex-shrink: 0;
-}
-
-.calc-widget {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(184,150,62,0.18);
-  border-radius: 8px;
-  padding: 44px 40px;
-}
-
+.calc-features li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255,255,255,0.58); padding: 7px 0; }
+.calc-features li::before { content: ''; width: 16px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.calc-widget { background: rgba(255,255,255,0.04); border: 1px solid rgba(184,150,62,0.18); border-radius: 8px; padding: 44px 40px; }
 .calc-field { margin-bottom: 28px; }
+.calc-field-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.calc-field-label { font-size: 13px; color: rgba(255,255,255,0.6); }
+.calc-field-val { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--gold-light); }
+input[type=range] { -webkit-appearance: none; width: 100%; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.1); outline: none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--gold); cursor: pointer; border: 2px solid var(--navy-deep); box-shadow: 0 0 0 2px var(--gold); }
+.calc-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 8px 0 24px; }
+.calc-output { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.output-box { background: rgba(184,150,62,0.08); border: 1px solid rgba(184,150,62,0.2); border-radius: 6px; padding: 20px; }
+.output-box-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+.output-box-val { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--gold-light); line-height: 1; }
+.output-box-val.secondary { font-size: 22px; color: rgba(255,255,255,0.52); }
+.calc-note { font-size: 11px; color: rgba(255,255,255,0.25); text-align: center; margin-top: 18px; line-height: 1.5; }
 
-.calc-field-header {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 12px;
-}
-
-.calc-field-label { font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 400; }
-
-.calc-field-val {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px; font-weight: 600; color: var(--gold-light);
-}
-
-input[type=range] {
-  -webkit-appearance: none; width: 100%;
-  height: 3px; border-radius: 2px;
-  background: rgba(255,255,255,0.1);
-  outline: none;
-}
-
-input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 18px; height: 18px; border-radius: 50%;
-  background: var(--gold);
-  cursor: pointer;
-  border: 2px solid var(--navy);
-  box-shadow: 0 0 0 2px var(--gold);
-  transition: transform 0.15s;
-}
-
-input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
-
-.calc-divider {
-  height: 1px; background: rgba(255,255,255,0.07);
-  margin: 8px 0 24px;
-}
-
-.calc-output {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
-}
-
-.output-box {
-  background: rgba(184,150,62,0.08);
-  border: 1px solid rgba(184,150,62,0.2);
-  border-radius: 6px; padding: 20px;
-}
-
-.output-box-label {
-  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: rgba(255,255,255,0.4); margin-bottom: 8px;
-}
-
-.output-box-val {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px; font-weight: 700;
-  color: var(--gold-light); line-height: 1;
-}
-
-.output-box-val.secondary { font-size: 22px; color: rgba(255,255,255,0.55); }
-
-.calc-note {
-  font-size: 11px; color: rgba(255,255,255,0.25);
-  text-align: center; margin-top: 18px; line-height: 1.5;
-}
-
-/* ── PROCESS ── */
-.process-section { padding: 104px 6%; background: var(--white); }
-
-.process-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  margin-top: 60px;
-  position: relative;
-}
-
-.process-grid::after {
-  content: '';
-  position: absolute; top: 28px; left: 14%; right: 14%;
-  height: 1px;
-  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
-  z-index: 0;
-  opacity: 0.3;
-}
-
-@media (max-width: 768px) {
-  .process-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .process-grid::after { display: none; }
-}
-
+/* PROCESS */
+.process-section { padding: 104px 5%; background: var(--white); }
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 56px; position: relative; }
+.process-grid::after { content: ''; position: absolute; top: 28px; left: 14%; right: 14%; height: 1px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); z-index: 0; opacity: 0.3; }
 .process-step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
-
-.step-bubble {
-  width: 56px; height: 56px; border-radius: 50%;
-  background: var(--navy-deep);
-  border: 2px solid var(--gold);
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 24px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px; font-weight: 700; color: var(--gold);
-  box-shadow: 0 0 0 6px var(--white);
-}
-
+.step-bubble { width: 56px; height: 56px; border-radius: 50%; background: var(--navy-deep); border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--gold); box-shadow: 0 0 0 6px var(--white); }
 .process-step h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
 .process-step p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
 
-/* ── TESTIMONIALS ── */
-.testimonials-section { padding: 104px 6%; background: var(--slate); }
-
-.testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-}
-
-.testi-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 36px 30px;
-  transition: box-shadow 0.25s;
-}
-
+/* TESTIMONIALS */
+.testimonials-section { padding: 104px 5%; background: var(--slate); }
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.testi-card { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 36px 30px; transition: box-shadow 0.25s; }
 .testi-card:hover { box-shadow: 0 12px 40px rgba(13,31,60,0.08); }
-
 .testi-stars { color: var(--gold); font-size: 13px; margin-bottom: 16px; letter-spacing: 2px; }
-
-.testi-quote {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 17px; font-style: italic; font-weight: 400;
-  color: var(--navy); line-height: 1.65;
-  margin-bottom: 24px;
-}
-
+.testi-quote { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; color: var(--navy); line-height: 1.65; margin-bottom: 24px; }
 .testi-author { display: flex; align-items: center; gap: 12px; }
-
-.testi-avatar {
-  width: 42px; height: 42px; border-radius: 50%;
-  background: var(--navy);
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 600; font-size: 14px; color: var(--gold);
-  font-family: 'Cormorant Garamond', serif;
-}
-
+.testi-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: var(--gold); font-family: 'Cormorant Garamond', serif; }
 .testi-name { font-size: 14px; font-weight: 600; color: var(--navy); }
 .testi-detail { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
-/* ── CTA BANNER ── */
-.cta-banner {
-  background: var(--gold);
-  padding: 72px 6%;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 32px; flex-wrap: wrap;
-}
-
-.cta-banner-text h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 3.5vw, 44px); font-weight: 600;
-  color: var(--navy-deep); margin-bottom: 8px;
-}
-
+/* CTA BANNER */
+.cta-banner { background: var(--gold); padding: 72px 5%; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.cta-banner-text h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.5vw, 42px); font-weight: 600; color: var(--navy-deep); margin-bottom: 8px; }
 .cta-banner-text p { font-size: 15px; color: rgba(13,31,60,0.65); font-weight: 300; }
-
-.btn-dark {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: var(--navy-deep);
-  color: var(--white);
-  padding: 15px 36px; border-radius: 3px;
-  font-size: 14px; font-weight: 600;
-  text-decoration: none; white-space: nowrap;
-  transition: background 0.2s, transform 0.15s;
-}
-
+.btn-dark { display: inline-flex; align-items: center; gap: 10px; background: var(--navy-deep); color: var(--white); padding: 15px 34px; border-radius: 3px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background 0.2s, transform 0.15s; }
 .btn-dark:hover { background: var(--navy-mid); transform: translateY(-2px); }
 
-/* ── CONTACT ── */
-.contact-section {
-  padding: 104px 6%;
-  background: var(--white);
-}
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 80px; align-items: start;
-  max-width: 1040px; margin: 0 auto;
-}
-
-@media (max-width: 860px) { .contact-layout { grid-template-columns: 1fr; gap: 48px; } }
-
-.contact-left h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px; font-weight: 600; color: var(--navy);
-  line-height: 1.2; margin-bottom: 14px;
-}
-
-.contact-left p {
-  font-size: 14px; color: var(--text-mid); line-height: 1.8;
-  margin-bottom: 40px; font-weight: 300;
-}
-
-.contact-details {}
-
-.c-detail {
-  display: flex; align-items: flex-start; gap: 16px;
-  padding: 16px 0; border-bottom: 1px solid var(--border);
-}
-
+/* CONTACT */
+.contact-section { padding: 104px 5%; background: var(--white); }
+.contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; max-width: 1040px; margin: 0 auto; }
+.contact-left h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; color: var(--navy); line-height: 1.2; margin-bottom: 14px; }
+.contact-left p { font-size: 14px; color: var(--text-mid); line-height: 1.8; margin-bottom: 36px; font-weight: 300; }
+.c-detail { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
 .c-detail:first-child { border-top: 1px solid var(--border); }
-
-.c-icon {
-  width: 36px; height: 36px; flex-shrink: 0;
-  background: var(--navy);
-  border-radius: 5px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px;
-}
-
-.c-label {
-  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
-  color: var(--gold); font-weight: 600; margin-bottom: 3px;
-}
-
+.c-icon { width: 36px; height: 36px; flex-shrink: 0; background: var(--navy); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.c-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 3px; }
 .c-val { font-size: 14px; font-weight: 500; color: var(--navy); }
-
-/* Form */
-.form-wrap {
-  background: var(--slate);
-  border-radius: 8px;
-  padding: 44px 40px;
-  border: 1px solid var(--border);
-}
-
+.form-wrap { background: var(--slate); border-radius: 8px; padding: 44px 40px; border: 1px solid var(--border); }
 .f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
 .f-group { margin-bottom: 18px; }
-
-.f-label {
-  display: block;
-  font-size: 11px; font-weight: 600; letter-spacing: 1px;
-  text-transform: uppercase; color: var(--text-muted);
-  margin-bottom: 7px;
-}
-
-.f-input, .f-select, .f-textarea {
-  width: 100%; padding: 13px 15px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-family: 'Outfit', sans-serif;
-  font-size: 14px; color: var(--navy);
-  background: var(--white); outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  -webkit-appearance: none;
-}
-
-.f-input:focus, .f-select:focus, .f-textarea:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(184,150,62,0.1);
-}
-
+.f-label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 7px; }
+.f-input, .f-select, .f-textarea { width: 100%; padding: 13px 15px; border: 1px solid var(--border); border-radius: 4px; font-family: 'Outfit', sans-serif; font-size: 14px; color: var(--navy); background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s; -webkit-appearance: none; }
+.f-input:focus, .f-select:focus, .f-textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,150,62,0.1); }
 .f-textarea { min-height: 110px; resize: vertical; }
-
-.f-submit {
-  width: 100%;
-  background: var(--navy);
-  color: var(--white);
-  border: none;
-  padding: 15px;
-  border-radius: 4px;
-  font-family: 'Outfit', sans-serif;
-  font-size: 14px; font-weight: 600;
-  cursor: pointer; letter-spacing: 0.5px;
-  transition: background 0.2s, transform 0.15s;
-}
-
+.f-submit { width: 100%; background: var(--navy); color: var(--white); border: none; padding: 15px; border-radius: 4px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.15s; }
 .f-submit:hover { background: var(--navy-mid); transform: translateY(-1px); }
 .f-submit:disabled { background: #1D9E75; cursor: default; }
 
-/* ── FOOTER ── */
-footer {
-  background: var(--navy-deep);
-  padding: 64px 6% 32px;
-  color: rgba(255,255,255,0.4);
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 48px;
-  margin-bottom: 48px;
-  padding-bottom: 48px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-
-@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } nav .nav-links { display: none; } }
-
-.footer-brand p {
-  font-size: 13px; line-height: 1.7; max-width: 260px; margin-top: 16px; font-weight: 300;
-}
-
-.footer-acl {
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-top: 16px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 4px; padding: 8px 12px;
-  font-size: 11px; color: rgba(255,255,255,0.35);
-  letter-spacing: 0.5px;
-}
-
+/* FOOTER */
+footer { background: #060F1E; padding: 64px 5% 32px; color: rgba(255,255,255,0.4); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.footer-brand p { font-size: 13px; line-height: 1.7; max-width: 260px; margin-top: 16px; font-weight: 300; }
+.footer-acl { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; padding: 8px 12px; font-size: 11px; color: rgba(255,255,255,0.35); }
 .footer-col h4 { color: var(--white); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
 .footer-col a { display: block; color: rgba(255,255,255,0.38); text-decoration: none; font-size: 13px; margin-bottom: 10px; transition: color 0.2s; }
 .footer-col a:hover { color: var(--gold-light); }
-
-.footer-bottom {
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-  font-size: 12px;
-}
-
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; }
 .footer-bottom-links { display: flex; gap: 24px; }
 .footer-bottom-links a { color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.2s; }
 .footer-bottom-links a:hover { color: var(--gold); }
 
-/* ANIMATIONS */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(28px); }
-  to { opacity: 1; transform: translateY(0); }
+/* LANGUAGE TRANSITION */
+[data-i18n] { transition: opacity 0.2s; }
+body.lang-switching [data-i18n] { opacity: 0; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .why-section, .lifestyle-section, .calc-layout, .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+  .process-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .process-grid::after { display: none; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .photo-strip { grid-template-columns: repeat(2, 1fr); height: 320px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .nav-links { display: none; }
+  .nav-right { gap: 12px; }
 }
 
-.hero-content > * {
-  opacity: 0; animation: fadeUp 0.75s ease forwards;
-}
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+.hero-content > * { opacity: 0; animation: fadeUp 0.75s ease forwards; }
 .hero-content > *:nth-child(1) { animation-delay: 0.05s; }
 .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
 .hero-content > *:nth-child(3) { animation-delay: 0.35s; }
@@ -887,56 +349,73 @@ footer {
       <small>Pty Ltd</small>
     </div>
   </a>
-  <ul class="nav-links">
-    <li><a href="#services">Loan Types</a></li>
-    <li><a href="#process">How It Works</a></li>
-    <li><a href="#calculator">Calculator</a></li>
-    <li><a href="#testimonials">Reviews</a></li>
-    <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
-  </ul>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#services" data-i18n="nav_services">Loan Types</a></li>
+      <li><a href="#process" data-i18n="nav_process">How It Works</a></li>
+      <li><a href="#calculator" data-i18n="nav_calc">Calculator</a></li>
+      <li><a href="#testimonials" data-i18n="nav_reviews">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta" data-i18n="nav_cta">Free Consultation</a></li>
+    </ul>
+    <div class="lang-toggle" id="langToggle">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="zh">中文</button>
+    </div>
+  </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-right-img">
+    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=900&q=80" alt="Australian home">
+  </div>
   <div class="hero-lines"></div>
   <div class="hero-dot-grid"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">
       <div class="eyebrow-line"></div>
-      <div class="eyebrow-text">Australian Licensed Mortgage Brokers</div>
+      <div class="eyebrow-text" data-i18n="hero_eyebrow">Australian Licensed Mortgage Brokers</div>
     </div>
-    <h1>Your Home.<br><span class="accent">Our Expertise.</span><br>Your Future.</h1>
-    <p class="hero-sub">Access 50+ lenders and hundreds of loan products. We find the right mortgage for first home buyers, investors and refinancers — at no cost to you.</p>
+    <h1 data-i18n="hero_h1">Your Home.<br><span class="accent">Our Expertise.</span><br>Your Future.</h1>
+    <p class="hero-sub" data-i18n="hero_sub">Access 50+ lenders and hundreds of loan products. We find the right mortgage for first home buyers, investors and refinancers — at no cost to you.</p>
     <div class="hero-actions">
-      <a href="#contact" class="btn-gold">Book Free Consultation →</a>
-      <a href="#calculator" class="btn-outline">Calculate Repayments</a>
+      <a href="#contact" class="btn-gold" data-i18n="hero_cta1">Book Free Consultation →</a>
+      <a href="#calculator" class="btn-outline" data-i18n="hero_cta2">Calculate Repayments</a>
     </div>
   </div>
   <div class="hero-trust">
-    <div class="trust-item"><div class="trust-dot"></div>MFAA Member</div>
-    <div class="trust-item"><div class="trust-dot"></div>ACL 123456</div>
-    <div class="trust-item"><div class="trust-dot"></div>No Broker Fees</div>
-    <div class="trust-item"><div class="trust-dot"></div>Rated 4.9★ on Google</div>
+    <div class="trust-item"><div class="trust-dot"></div><span data-i18n="trust2">No Broker Fees</span></div>
+    <div class="trust-item"><div class="trust-dot"></div><span data-i18n="trust_free">Free Consultation</span></div>
+    <div class="trust-item"><div class="trust-dot"></div><span data-i18n="trust_fast">Fast Pre-Approval</span></div>
   </div>
 </section>
 
-<!-- STATS BAR -->
+<!-- STATS -->
 <div class="stats-bar">
-  <div class="stat-item">
-    <div class="stat-num">$2.4B+</div>
-    <div class="stat-label">Loans Settled</div>
+  <div class="stat-item"><div class="stat-num">$2.4B+</div><div class="stat-label" data-i18n="stat1">Loans Settled</div></div>
+  <div class="stat-item"><div class="stat-num">3,800+</div><div class="stat-label" data-i18n="stat2">Happy Clients</div></div>
+  <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label" data-i18n="stat3">Lender Panel</div></div>
+  <div class="stat-item"><div class="stat-num">15 Yrs</div><div class="stat-label" data-i18n="stat4">Industry Experience</div></div>
+</div>
+
+<!-- PHOTO STRIP -->
+<div class="photo-strip">
+  <div class="photo-strip-item">
+    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="First home">
+    <span class="photo-strip-label" data-i18n="strip1">First Home</span>
   </div>
-  <div class="stat-item">
-    <div class="stat-num">3,800+</div>
-    <div class="stat-label">Happy Clients</div>
+  <div class="photo-strip-item">
+    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=600&q=80" alt="Investment">
+    <span class="photo-strip-label" data-i18n="strip2">Investment</span>
   </div>
-  <div class="stat-item">
-    <div class="stat-num">50+</div>
-    <div class="stat-label">Lender Panel</div>
+  <div class="photo-strip-item">
+    <img src="https://images.unsplash.com/photo-1448630360428-65456885c650?w=600&q=80" alt="Refinancing">
+    <span class="photo-strip-label" data-i18n="strip3">Refinancing</span>
   </div>
-  <div class="stat-item">
-    <div class="stat-num">15 Yrs</div>
-    <div class="stat-label">Industry Experience</div>
+  <div class="photo-strip-item">
+    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Construction">
+    <span class="photo-strip-label" data-i18n="strip4">Construction</span>
   </div>
 </div>
 
@@ -947,65 +426,32 @@ footer {
       <div class="card-bg card-bg-1"></div>
       <div class="card-bg card-bg-2"></div>
       <div class="card-main">
-        <div class="card-main-tag">Our Lender Panel</div>
-        <h3>50+ Banks &amp; Lenders</h3>
+        <div class="card-main-tag" data-i18n="card_tag">Our Lender Panel</div>
+        <h3 data-i18n="card_h3">50+ Banks &amp; Lenders</h3>
         <div class="lender-logos">
-          <div class="lender-pill">ANZ</div>
-          <div class="lender-pill">CBA</div>
-          <div class="lender-pill">Westpac</div>
-          <div class="lender-pill">NAB</div>
-          <div class="lender-pill">Macquarie</div>
-          <div class="lender-pill">ING</div>
+          <div class="lender-pill">ANZ</div><div class="lender-pill">CBA</div><div class="lender-pill">Westpac</div>
+          <div class="lender-pill">NAB</div><div class="lender-pill">Macquarie</div><div class="lender-pill">ING</div>
         </div>
         <div class="card-rate-row">
-          <div>
-            <div class="card-rate-label">Comparison Rate from</div>
-          </div>
+          <div><div class="card-rate-label" data-i18n="rate_from">Comparison Rate from</div></div>
           <div class="card-rate-val"><sup>%</sup>5.74</div>
         </div>
       </div>
       <div class="why-badge">
         <div class="why-badge-num">24hr</div>
-        <div class="why-badge-label">Pre-approval</div>
+        <div class="why-badge-label" data-i18n="badge_label">Pre-approval</div>
       </div>
     </div>
   </div>
   <div class="why-text">
-    <div class="section-eyebrow">
-      <div class="section-line"></div>
-      <div class="section-tag-text">Why Choose Us</div>
-    </div>
-    <h2>We Work For <em>You,</em><br>Not the Banks</h2>
-    <p>As independent mortgage brokers, our only obligation is to find you the best possible loan. We compare hundreds of products across our lender panel and negotiate on your behalf — completely free of charge.</p>
+    <div class="section-eyebrow"><div class="section-line"></div><div class="section-tag-text" data-i18n="why_tag">Why Choose Us</div></div>
+    <h2 data-i18n="why_h2">We Work For <em>You,</em><br>Not the Banks</h2>
+    <p data-i18n="why_p">As independent mortgage brokers, our only obligation is to find you the best possible loan. We compare hundreds of products across our lender panel and negotiate on your behalf — completely free of charge.</p>
     <ul class="feature-list">
-      <li class="feature-item">
-        <div class="feature-icon">🏆</div>
-        <div>
-          <h4>Award-Winning Service</h4>
-          <p>Recognised by the MFAA and industry peers for outstanding client outcomes.</p>
-        </div>
-      </li>
-      <li class="feature-item">
-        <div class="feature-icon">🔍</div>
-        <div>
-          <h4>Whole-of-Market Access</h4>
-          <p>We compare 50+ lenders so you don't have to. More choice, better rates.</p>
-        </div>
-      </li>
-      <li class="feature-item">
-        <div class="feature-icon">💬</div>
-        <div>
-          <h4>End-to-End Support</h4>
-          <p>From pre-approval to settlement and beyond — we're with you every step.</p>
-        </div>
-      </li>
-      <li class="feature-item">
-        <div class="feature-icon">💰</div>
-        <div>
-          <h4>No Cost to You</h4>
-          <p>Our service is free. Lenders pay us a commission when your loan settles.</p>
-        </div>
-      </li>
+      <li class="feature-item"><div class="feature-icon">🏆</div><div><h4 data-i18n="f1h">Expert Brokers</h4><p data-i18n="f1p">Our experienced brokers are dedicated to finding you the most competitive loan for your unique situation.</p></div></li>
+      <li class="feature-item"><div class="feature-icon">🔍</div><div><h4 data-i18n="f2h">Whole-of-Market Access</h4><p data-i18n="f2p">We compare 50+ lenders so you don't have to. More choice, better rates.</p></div></li>
+      <li class="feature-item"><div class="feature-icon">💬</div><div><h4 data-i18n="f3h">End-to-End Support</h4><p data-i18n="f3p">From pre-approval to settlement and beyond — we're with you every step.</p></div></li>
+      <li class="feature-item"><div class="feature-icon">💰</div><div><h4 data-i18n="f4h">No Cost to You</h4><p data-i18n="f4p">Our service is free. Lenders pay us a commission when your loan settles.</p></div></li>
     </ul>
   </div>
 </section>
@@ -1013,51 +459,32 @@ footer {
 <!-- SERVICES -->
 <section class="services-section" id="services">
   <div class="section-header">
-    <div class="section-eyebrow" style="justify-content:center;">
-      <div class="section-line"></div>
-      <div class="section-tag-text">Loan Solutions</div>
-      <div class="section-line"></div>
-    </div>
-    <h2>Every Type of <em>Home Loan</em></h2>
-    <p>Whether you're buying your first home, growing your portfolio, or refinancing — we have a tailored solution for you.</p>
+    <div class="section-eyebrow" style="justify-content:center;"><div class="section-line"></div><div class="section-tag-text" data-i18n="svc_tag">Loan Solutions</div><div class="section-line"></div></div>
+    <h2 data-i18n="svc_h2">Every Type of <em>Home Loan</em></h2>
+    <p data-i18n="svc_sub">Whether you're buying your first home, growing your portfolio, or refinancing — we have a tailored solution for you.</p>
   </div>
   <div class="services-grid">
-    <div class="svc-card">
-      <div class="svc-num">01</div>
-      <h3>First Home Buyers</h3>
-      <p>Navigate grants, stamp duty concessions and low-deposit options. We simplify the process for a stress-free first purchase.</p>
-      <a href="#contact" class="svc-link">Learn more →</a>
-    </div>
-    <div class="svc-card">
-      <div class="svc-num">02</div>
-      <h3>Investment Loans</h3>
-      <p>Optimise your loan structure for tax efficiency and maximum returns. We help you build a high-performing property portfolio.</p>
-      <a href="#contact" class="svc-link">Learn more →</a>
-    </div>
-    <div class="svc-card">
-      <div class="svc-num">03</div>
-      <h3>Refinancing</h3>
-      <p>Could you be getting a better deal? We'll review your current loan and find you a rate that could save thousands per year.</p>
-      <a href="#contact" class="svc-link">Learn more →</a>
-    </div>
-    <div class="svc-card">
-      <div class="svc-num">04</div>
-      <h3>Construction Loans</h3>
-      <p>Progressive drawdown facilities aligned to your build schedule — for new builds, knock-down rebuilds and renovations.</p>
-      <a href="#contact" class="svc-link">Learn more →</a>
-    </div>
-    <div class="svc-card">
-      <div class="svc-num">05</div>
-      <h3>Commercial Finance</h3>
-      <p>Business premises, commercial property and asset finance. Competitive commercial rates with flexible repayment terms.</p>
-      <a href="#contact" class="svc-link">Learn more →</a>
-    </div>
-    <div class="svc-card">
-      <div class="svc-num">06</div>
-      <h3>Low Doc Loans</h3>
-      <p>Self-employed or non-standard income? Specialist lenders on our panel offer flexible verification — without compromising rates.</p>
-      <a href="#contact" class="svc-link">Learn more →</a>
-    </div>
+    <div class="svc-card"><div class="svc-num">01</div><h3 data-i18n="s1h">First Home Buyers</h3><p data-i18n="s1p">Navigate grants, stamp duty concessions and low-deposit options. We simplify the process for a stress-free first purchase.</p><a href="#contact" class="svc-link" data-i18n="learn_more">Learn more →</a></div>
+    <div class="svc-card"><div class="svc-num">02</div><h3 data-i18n="s2h">Investment Loans</h3><p data-i18n="s2p">Optimise your loan structure for tax efficiency and maximum returns. We help you build a high-performing property portfolio.</p><a href="#contact" class="svc-link" data-i18n="learn_more">Learn more →</a></div>
+    <div class="svc-card"><div class="svc-num">03</div><h3 data-i18n="s3h">Refinancing</h3><p data-i18n="s3p">Could you be getting a better deal? We'll review your current loan and find you a rate that could save thousands per year.</p><a href="#contact" class="svc-link" data-i18n="learn_more">Learn more →</a></div>
+    <div class="svc-card"><div class="svc-num">04</div><h3 data-i18n="s4h">Construction Loans</h3><p data-i18n="s4p">Progressive drawdown facilities aligned to your build schedule — for new builds, knock-down rebuilds and renovations.</p><a href="#contact" class="svc-link" data-i18n="learn_more">Learn more →</a></div>
+    <div class="svc-card"><div class="svc-num">05</div><h3 data-i18n="s5h">Commercial Finance</h3><p data-i18n="s5p">Business premises, commercial property and asset finance. Competitive commercial rates with flexible repayment terms.</p><a href="#contact" class="svc-link" data-i18n="learn_more">Learn more →</a></div>
+    <div class="svc-card"><div class="svc-num">06</div><h3 data-i18n="s6h">Low Doc Loans</h3><p data-i18n="s6p">Self-employed or non-standard income? Specialist lenders on our panel offer flexible verification — without compromising rates.</p><a href="#contact" class="svc-link" data-i18n="learn_more">Learn more →</a></div>
+  </div>
+</section>
+
+<!-- LIFESTYLE -->
+<section class="lifestyle-section">
+  <div class="lifestyle-images">
+    <div class="lifestyle-img"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Dream home"></div>
+    <div class="lifestyle-img"><img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?w=600&q=80" alt="Home interior"></div>
+    <div class="lifestyle-img"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80" alt="Family home"></div>
+  </div>
+  <div class="lifestyle-text">
+    <div class="section-eyebrow"><div class="section-line"></div><div class="section-tag-text" data-i18n="life_tag">Your Dream Home</div></div>
+    <h2 data-i18n="life_h2">Find the Home You <em>Love,</em><br>We'll Handle the Rest</h2>
+    <p data-i18n="life_p1">Whether it's a cosy apartment, a family home in the suburbs, or an investment property — our expert brokers have helped thousands of Australians turn their property dreams into reality.</p>
+    <p data-i18n="life_p2">From your first consultation to the day you get your keys, we're by your side every step of the way — with expert advice, fast approvals, and zero broker fees.</p>
   </div>
 </section>
 
@@ -1065,53 +492,35 @@ footer {
 <section class="calc-section" id="calculator">
   <div class="calc-layout">
     <div class="calc-intro">
-      <div class="section-eyebrow">
-        <div class="section-line"></div>
-        <div class="section-tag-text" style="color:var(--gold);">Repayment Calculator</div>
-      </div>
-      <h2>Estimate Your <em>Monthly Repayments</em></h2>
-      <p>Use our calculator to get a quick snapshot of what your repayments might look like. For a personalised assessment, book a free consultation.</p>
+      <div class="section-eyebrow"><div class="section-line"></div><div class="section-tag-text" data-i18n="calc_tag">Repayment Calculator</div></div>
+      <h2 data-i18n="calc_h2">Estimate Your <em>Monthly Repayments</em></h2>
+      <p data-i18n="calc_p">Use our calculator to get a quick snapshot of what your repayments might look like. For a personalised assessment, book a free consultation.</p>
       <ul class="calc-features">
-        <li>Indicative rates from 5.74% p.a.</li>
-        <li>Up to 30-year loan terms available</li>
-        <li>Principal &amp; interest or interest-only options</li>
-        <li>Fixed, variable or split rate structures</li>
+        <li data-i18n="cf1">Indicative rates from 5.74% p.a.</li>
+        <li data-i18n="cf2">Up to 30-year loan terms available</li>
+        <li data-i18n="cf3">Principal &amp; interest or interest-only options</li>
+        <li data-i18n="cf4">Fixed, variable or split rate structures</li>
       </ul>
     </div>
     <div class="calc-widget">
       <div class="calc-field">
-        <div class="calc-field-header">
-          <span class="calc-field-label">Loan Amount</span>
-          <span class="calc-field-val" id="e-loan-display">$800,000</span>
-        </div>
+        <div class="calc-field-header"><span class="calc-field-label" data-i18n="cl1">Loan Amount</span><span class="calc-field-val" id="e-loan-display">$800,000</span></div>
         <input type="range" id="e-loan" min="100000" max="3000000" step="50000" value="800000">
       </div>
       <div class="calc-field">
-        <div class="calc-field-header">
-          <span class="calc-field-label">Loan Term</span>
-          <span class="calc-field-val" id="e-term-display">30 years</span>
-        </div>
+        <div class="calc-field-header"><span class="calc-field-label" data-i18n="cl2">Loan Term</span><span class="calc-field-val" id="e-term-display">30 years</span></div>
         <input type="range" id="e-term" min="5" max="30" step="1" value="30">
       </div>
       <div class="calc-field">
-        <div class="calc-field-header">
-          <span class="calc-field-label">Interest Rate (p.a.)</span>
-          <span class="calc-field-val" id="e-rate-display">5.99%</span>
-        </div>
+        <div class="calc-field-header"><span class="calc-field-label" data-i18n="cl3">Interest Rate (p.a.)</span><span class="calc-field-val" id="e-rate-display">5.99%</span></div>
         <input type="range" id="e-rate" min="3" max="10" step="0.01" value="5.99">
       </div>
       <div class="calc-divider"></div>
       <div class="calc-output">
-        <div class="output-box">
-          <div class="output-box-label">Monthly Repayment</div>
-          <div class="output-box-val" id="e-monthly">$4,793</div>
-        </div>
-        <div class="output-box">
-          <div class="output-box-label">Total Interest</div>
-          <div class="output-box-val secondary" id="e-interest">$925,480</div>
-        </div>
+        <div class="output-box"><div class="output-box-label" data-i18n="co1">Monthly Repayment</div><div class="output-box-val" id="e-monthly">$4,793</div></div>
+        <div class="output-box"><div class="output-box-label" data-i18n="co2">Total Interest</div><div class="output-box-val secondary" id="e-interest">$925,480</div></div>
       </div>
-      <p class="calc-note">* Indicative only. Actual repayments depend on lender approval, fees and your financial circumstances.</p>
+      <p class="calc-note" data-i18n="calc_note">* Indicative only. Actual repayments depend on lender approval, fees and your financial circumstances.</p>
     </div>
   </div>
 </section>
@@ -1119,177 +528,76 @@ footer {
 <!-- PROCESS -->
 <section class="process-section" id="process">
   <div class="section-header">
-    <div class="section-eyebrow" style="justify-content:center;">
-      <div class="section-line"></div>
-      <div class="section-tag-text">How It Works</div>
-      <div class="section-line"></div>
-    </div>
-    <h2>Simple Steps to <em>Settlement</em></h2>
-    <p>Our streamlined process means less paperwork, faster approvals, and more time focusing on what matters most — your new home.</p>
+    <div class="section-eyebrow" style="justify-content:center;"><div class="section-line"></div><div class="section-tag-text" data-i18n="proc_tag">How It Works</div><div class="section-line"></div></div>
+    <h2 data-i18n="proc_h2">Simple Steps to <em>Settlement</em></h2>
+    <p data-i18n="proc_sub">Our streamlined process means less paperwork, faster approvals, and more time focusing on what matters most.</p>
   </div>
   <div class="process-grid">
-    <div class="process-step">
-      <div class="step-bubble">1</div>
-      <h3>Free Consultation</h3>
-      <p>Discuss your goals, finances and timeframe with a dedicated broker.</p>
-    </div>
-    <div class="process-step">
-      <div class="step-bubble">2</div>
-      <h3>Loan Comparison</h3>
-      <p>We search 50+ lenders and present the best-fit options for your situation.</p>
-    </div>
-    <div class="process-step">
-      <div class="step-bubble">3</div>
-      <h3>Application & Approval</h3>
-      <p>We prepare and submit everything, keeping you updated throughout.</p>
-    </div>
-    <div class="process-step">
-      <div class="step-bubble">4</div>
-      <h3>Settlement & Beyond</h3>
-      <p>We see you through to settlement — and review your loan annually.</p>
-    </div>
+    <div class="process-step"><div class="step-bubble">1</div><h3 data-i18n="p1h">Free Consultation</h3><p data-i18n="p1p">Discuss your goals, finances and timeframe with a dedicated broker.</p></div>
+    <div class="process-step"><div class="step-bubble">2</div><h3 data-i18n="p2h">Loan Comparison</h3><p data-i18n="p2p">We search 50+ lenders and present the best-fit options for your situation.</p></div>
+    <div class="process-step"><div class="step-bubble">3</div><h3 data-i18n="p3h">Application & Approval</h3><p data-i18n="p3p">We prepare and submit everything, keeping you updated throughout.</p></div>
+    <div class="process-step"><div class="step-bubble">4</div><h3 data-i18n="p4h">Settlement & Beyond</h3><p data-i18n="p4p">We see you through to settlement — and review your loan annually.</p></div>
   </div>
 </section>
 
 <!-- TESTIMONIALS -->
 <section class="testimonials-section" id="testimonials">
   <div class="section-header">
-    <div class="section-eyebrow" style="justify-content:center;">
-      <div class="section-line"></div>
-      <div class="section-tag-text">Client Reviews</div>
-      <div class="section-line"></div>
-    </div>
-    <h2>What Our Clients <em>Say</em></h2>
-    <p>Over 3,800 Australians have trusted us with their home loan journey.</p>
+    <div class="section-eyebrow" style="justify-content:center;"><div class="section-line"></div><div class="section-tag-text" data-i18n="test_tag">Client Reviews</div><div class="section-line"></div></div>
+    <h2 data-i18n="test_h2">What Our Clients <em>Say</em></h2>
+    <p data-i18n="test_sub">Over 3,800 Australians have trusted us with their home loan journey.</p>
   </div>
   <div class="testimonials-grid">
-    <div class="testi-card">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-quote">"AAA Finance made the whole process seamless. As a first home buyer I had no idea where to start — they walked me through every step and got me a rate I wouldn't have found on my own."</p>
-      <div class="testi-author">
-        <div class="testi-avatar">SL</div>
-        <div>
-          <div class="testi-name">Sarah L.</div>
-          <div class="testi-detail">Sydney · First Home Buyer</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-quote">"Refinancing saved us over $14,000 a year. Our broker spotted that we were paying too much and moved everything in under four weeks. Absolutely outstanding service."</p>
-      <div class="testi-author">
-        <div class="testi-avatar">MP</div>
-        <div>
-          <div class="testi-name">Michael P.</div>
-          <div class="testi-detail">Melbourne · Refinance</div>
-        </div>
-      </div>
-    </div>
-    <div class="testi-card">
-      <div class="testi-stars">★★★★★</div>
-      <p class="testi-quote">"I'm self-employed and had been knocked back twice. AAA Finance knew exactly which lenders to approach and got my investment loan approved within days. Truly exceptional."</p>
-      <div class="testi-author">
-        <div class="testi-avatar">JC</div>
-        <div>
-          <div class="testi-name">James C.</div>
-          <div class="testi-detail">Brisbane · Investment Property</div>
-        </div>
-      </div>
-    </div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote" data-i18n="t1q">"AAA Finance made the whole process seamless. As a first home buyer I had no idea where to start — they walked me through every step and got me a rate I wouldn't have found on my own."</p><div class="testi-author"><div class="testi-avatar">SL</div><div><div class="testi-name">Sarah L.</div><div class="testi-detail" data-i18n="t1d">Sydney · First Home Buyer</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote" data-i18n="t2q">"Refinancing saved us over $14,000 a year. Our broker spotted that we were paying too much and moved everything in under four weeks. Absolutely outstanding service."</p><div class="testi-author"><div class="testi-avatar">MP</div><div><div class="testi-name">Michael P.</div><div class="testi-detail" data-i18n="t2d">Melbourne · Refinance</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-quote" data-i18n="t3q">"I'm self-employed and had been knocked back twice. AAA Finance knew exactly which lenders to approach and got my investment loan approved within days."</p><div class="testi-author"><div class="testi-avatar">JC</div><div><div class="testi-name">James C.</div><div class="testi-detail" data-i18n="t3d">Brisbane · Investment Property</div></div></div></div>
   </div>
 </section>
 
 <!-- CTA BANNER -->
 <div class="cta-banner">
   <div class="cta-banner-text">
-    <h2>Ready to Find Your Perfect Loan?</h2>
-    <p>Book a free, no-obligation consultation with one of our expert brokers today.</p>
+    <h2 data-i18n="cta_h2">Ready to Find Your Perfect Loan?</h2>
+    <p data-i18n="cta_p">Book a free, no-obligation consultation with one of our expert brokers today.</p>
   </div>
-  <a href="#contact" class="btn-dark">Book Now — It's Free →</a>
+  <a href="#contact" class="btn-dark" data-i18n="cta_btn">Book Now — It's Free →</a>
 </div>
 
 <!-- CONTACT -->
 <section class="contact-section" id="contact">
   <div class="contact-layout">
     <div class="contact-left">
-      <div class="section-eyebrow">
-        <div class="section-line"></div>
-        <div class="section-tag-text">Get In Touch</div>
-      </div>
-      <h2>Let's Talk About Your Home Loan</h2>
-      <p>Our brokers are ready to help. Fill in the form and we'll be in touch within one business day — or call us directly for an immediate response.</p>
+      <div class="section-eyebrow"><div class="section-line"></div><div class="section-tag-text" data-i18n="con_tag">Get In Touch</div></div>
+      <h2 data-i18n="con_h2">Let's Talk About Your Home Loan</h2>
+      <p data-i18n="con_p">Our brokers are ready to help. Fill in the form and we'll be in touch within one business day.</p>
       <div class="contact-details">
-        <div class="c-detail">
-          <div class="c-icon">📞</div>
-          <div>
-            <div class="c-label">Phone</div>
-            <div class="c-val">1300 222 333</div>
-          </div>
-        </div>
-        <div class="c-detail">
-          <div class="c-icon">✉️</div>
-          <div>
-            <div class="c-label">Email</div>
-            <div class="c-val">info@aaafinanceservice.com</div>
-          </div>
-        </div>
-        <div class="c-detail">
-          <div class="c-icon">📍</div>
-          <div>
-            <div class="c-label">Office</div>
-            <div class="c-val">Level 10, 1 Martin Place, Sydney NSW 2000</div>
-          </div>
-        </div>
-        <div class="c-detail">
-          <div class="c-icon">🕐</div>
-          <div>
-            <div class="c-label">Hours</div>
-            <div class="c-val">Mon – Fri 8:30am – 6:00pm</div>
-          </div>
-        </div>
+        <div class="c-detail"><div class="c-icon">✉️</div><div><div class="c-label" data-i18n="c_email_label">Email</div><div class="c-val">info@aaafinanceservice.com</div></div></div>
+        <div class="c-detail"><div class="c-icon">🕐</div><div><div class="c-label" data-i18n="c_hours_label">Hours</div><div class="c-val" data-i18n="c_hours_val">Mon – Fri 8:30am – 6:00pm</div></div></div>
       </div>
     </div>
     <div class="form-wrap">
       <div class="f-grid">
-        <div class="f-group">
-          <label class="f-label">First Name</label>
-          <input type="text" class="f-input" placeholder="First name">
-        </div>
-        <div class="f-group">
-          <label class="f-label">Last Name</label>
-          <input type="text" class="f-input" placeholder="Last name">
-        </div>
+        <div class="f-group"><label class="f-label" data-i18n="fm_fname">First Name</label><input type="text" class="f-input" data-i18n-placeholder="ph_fname" placeholder="First name"></div>
+        <div class="f-group"><label class="f-label" data-i18n="fm_lname">Last Name</label><input type="text" class="f-input" data-i18n-placeholder="ph_lname" placeholder="Last name"></div>
       </div>
+      <div class="f-group"><label class="f-label" data-i18n="fm_email">Email Address</label><input type="email" class="f-input" placeholder="your@email.com"></div>
+      <div class="f-group"><label class="f-label" data-i18n="fm_phone">Phone Number</label><input type="tel" class="f-input" data-i18n-placeholder="ph_phone" placeholder="04XX XXX XXX"></div>
       <div class="f-group">
-        <label class="f-label">Email Address</label>
-        <input type="email" class="f-input" placeholder="your@email.com">
-      </div>
-      <div class="f-group">
-        <label class="f-label">Phone Number</label>
-        <input type="tel" class="f-input" placeholder="04XX XXX XXX">
-      </div>
-      <div class="f-group">
-        <label class="f-label">Loan Purpose</label>
+        <label class="f-label" data-i18n="fm_purpose">Loan Purpose</label>
         <select class="f-select">
-          <option value="">Please select...</option>
-          <option>First Home Purchase</option>
-          <option>Investment Property</option>
-          <option>Refinancing</option>
-          <option>Construction Loan</option>
-          <option>Commercial Finance</option>
-          <option>Low Doc Loan</option>
-          <option>Other</option>
+          <option data-i18n="fo0">Please select...</option>
+          <option data-i18n="fo1">First Home Purchase</option>
+          <option data-i18n="fo2">Investment Property</option>
+          <option data-i18n="fo3">Refinancing</option>
+          <option data-i18n="fo4">Construction Loan</option>
+          <option data-i18n="fo5">Commercial Finance</option>
+          <option data-i18n="fo6">Low Doc Loan</option>
+          <option data-i18n="fo7">Other</option>
         </select>
       </div>
-      <div class="f-group">
-        <label class="f-label">Estimated Loan Amount</label>
-        <input type="text" class="f-input" placeholder="e.g. $650,000">
-      </div>
-      <div class="f-group">
-        <label class="f-label">Message (optional)</label>
-        <textarea class="f-textarea" placeholder="Tell us a bit about your situation..."></textarea>
-      </div>
-      <button class="f-submit" onclick="this.textContent='✓ Submitted — we\'ll be in touch soon!'; this.disabled=true;">Submit Enquiry</button>
+      <div class="f-group"><label class="f-label" data-i18n="fm_amount">Estimated Loan Amount</label><input type="text" class="f-input" data-i18n-placeholder="ph_amount" placeholder="e.g. $650,000"></div>
+      <div class="f-group"><label class="f-label" data-i18n="fm_msg">Message (optional)</label><textarea class="f-textarea" data-i18n-placeholder="ph_msg" placeholder="Tell us a bit about your situation..."></textarea></div>
+      <button class="f-submit" id="formSubmit" data-i18n="fm_submit">Submit Enquiry</button>
     </div>
   </div>
 </section>
@@ -1299,74 +607,254 @@ footer {
   <div class="footer-grid">
     <div class="footer-brand">
       <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:#fff;">AAA Finance Service <span style="color:var(--gold)">Pty Ltd</span></div>
-      <p>Australia's trusted mortgage brokers. Helping Australians secure the right home loan since 2010. We're on your side.</p>
-      <div class="footer-acl">🛡 Australian Credit Licence: 123456</div>
+      <p data-i18n="foot_desc">Australia's trusted mortgage brokers. Helping Australians secure the right home loan since 2010. We're on your side.</p>
     </div>
     <div class="footer-col">
-      <h4>Loan Types</h4>
-      <a href="#">First Home Buyers</a>
-      <a href="#">Investment Loans</a>
-      <a href="#">Refinancing</a>
-      <a href="#">Construction Loans</a>
-      <a href="#">Commercial Finance</a>
-      <a href="#">Low Doc Loans</a>
+      <h4 data-i18n="foot_col1">Loan Types</h4>
+      <a href="#" data-i18n="s1h">First Home Buyers</a>
+      <a href="#" data-i18n="s2h">Investment Loans</a>
+      <a href="#" data-i18n="s3h">Refinancing</a>
+      <a href="#" data-i18n="s4h">Construction Loans</a>
+      <a href="#" data-i18n="s5h">Commercial Finance</a>
     </div>
     <div class="footer-col">
-      <h4>Resources</h4>
-      <a href="#">Repayment Calculator</a>
-      <a href="#">Borrowing Power</a>
-      <a href="#">Stamp Duty Calculator</a>
-      <a href="#">First Home Owner Grant</a>
-      <a href="#">Blog &amp; Guides</a>
+      <h4 data-i18n="foot_col2">Resources</h4>
+      <a href="#" data-i18n="fr1">Repayment Calculator</a>
+      <a href="#" data-i18n="fr2">Borrowing Power</a>
+      <a href="#" data-i18n="fr3">Stamp Duty Calculator</a>
+      <a href="#" data-i18n="fr4">First Home Owner Grant</a>
     </div>
     <div class="footer-col">
-      <h4>Company</h4>
-      <a href="#">About Us</a>
-      <a href="#">Meet the Team</a>
-      <a href="#">Client Stories</a>
-      <a href="#">Careers</a>
-      <a href="#contact">Contact Us</a>
+      <h4 data-i18n="foot_col3">Company</h4>
+      <a href="#" data-i18n="fc1">About Us</a>
+      <a href="#" data-i18n="fc2">Meet the Team</a>
+      <a href="#" data-i18n="fc3">Client Stories</a>
+      <a href="#contact" data-i18n="fc4">Contact Us</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <div>© 2025 AAA Finance Service Pty Ltd · ABN 12 345 678 901</div>
+    <div data-i18n="foot_copy">© 2025 AAA Finance Service Pty Ltd</div>
     <div class="footer-bottom-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Use</a>
-      <a href="#">Disclaimer</a>
-      <a href="#">Credit Guide</a>
+      <a href="#" data-i18n="fp1">Privacy Policy</a>
+      <a href="#" data-i18n="fp2">Terms of Use</a>
+      <a href="#" data-i18n="fp3">Disclaimer</a>
     </div>
   </div>
 </footer>
 
 <script>
-function fmtAUD(n) {
-  return '$' + Math.round(n).toLocaleString('en-AU');
+// ── TRANSLATIONS ──
+const translations = {
+  en: {
+    nav_services:'Loan Types', nav_process:'How It Works', nav_calc:'Calculator', nav_reviews:'Reviews', nav_cta:'Free Consultation',
+    hero_eyebrow:'Australian Licensed Mortgage Brokers',
+    hero_h1:'Your Home.<br><span class="accent">Our Expertise.</span><br>Your Future.',
+    hero_sub:'Access 50+ lenders and hundreds of loan products. We find the right mortgage for first home buyers, investors and refinancers — at no cost to you.',
+    hero_cta1:'Book Free Consultation →', hero_cta2:'Calculate Repayments',
+    trust2:'No Broker Fees', trust_free:'Free Consultation', trust_fast:'Fast Pre-Approval',
+    stat1:'Loans Settled', stat2:'Happy Clients', stat3:'Lender Panel', stat4:'Industry Experience',
+    strip1:'First Home', strip2:'Investment', strip3:'Refinancing', strip4:'Construction',
+    card_tag:'Our Lender Panel', card_h3:'50+ Banks &amp; Lenders', rate_from:'Comparison Rate from', badge_label:'Pre-approval',
+    why_tag:'Why Choose Us', why_h2:'We Work For <em>You,</em><br>Not the Banks',
+    why_p:'As independent mortgage brokers, our only obligation is to find you the best possible loan. We compare hundreds of products and negotiate on your behalf — completely free of charge.',
+    f1h:'Expert Brokers', f1p:'Our experienced brokers are dedicated to finding you the most competitive loan for your unique situation.',
+    f2h:'Whole-of-Market Access', f2p:'We compare 50+ lenders so you don\'t have to. More choice, better rates.',
+    f3h:'End-to-End Support', f3p:'From pre-approval to settlement and beyond — we\'re with you every step.',
+    f4h:'No Cost to You', f4p:'Our service is free. Lenders pay us a commission when your loan settles.',
+    svc_tag:'Loan Solutions', svc_h2:'Every Type of <em>Home Loan</em>', svc_sub:'Whether you\'re buying your first home, growing your portfolio, or refinancing — we have a tailored solution for you.',
+    s1h:'First Home Buyers', s1p:'Navigate grants, stamp duty concessions and low-deposit options. We simplify the process for a stress-free first purchase.',
+    s2h:'Investment Loans', s2p:'Optimise your loan structure for tax efficiency and maximum returns. We help you build a high-performing property portfolio.',
+    s3h:'Refinancing', s3p:'Could you be getting a better deal? We\'ll review your current loan and find you a rate that could save thousands per year.',
+    s4h:'Construction Loans', s4p:'Progressive drawdown facilities aligned to your build schedule — for new builds, knock-down rebuilds and renovations.',
+    s5h:'Commercial Finance', s5p:'Business premises, commercial property and asset finance. Competitive rates with flexible repayment terms.',
+    s6h:'Low Doc Loans', s6p:'Self-employed or non-standard income? Specialist lenders offer flexible verification — without compromising rates.',
+    learn_more:'Learn more →',
+    life_tag:'Your Dream Home', life_h2:'Find the Home You <em>Love,</em><br>We\'ll Handle the Rest',
+    life_p1:'Whether it\'s a cosy apartment, a family home in the suburbs, or an investment property — our experts have helped thousands of Australians turn property dreams into reality.',
+    life_p2:'From your first consultation to the day you get your keys, we\'re by your side every step — with expert advice, fast approvals, and zero broker fees.',
+    calc_tag:'Repayment Calculator', calc_h2:'Estimate Your <em>Monthly Repayments</em>',
+    calc_p:'Use our calculator for a quick snapshot of your repayments. For a personalised assessment, book a free consultation.',
+    cf1:'Indicative rates from 5.74% p.a.', cf2:'Up to 30-year loan terms available', cf3:'Principal &amp; interest or interest-only options', cf4:'Fixed, variable or split rate structures',
+    cl1:'Loan Amount', cl2:'Loan Term', cl3:'Interest Rate (p.a.)', co1:'Monthly Repayment', co2:'Total Interest',
+    calc_note:'* Indicative only. Actual repayments depend on lender approval, fees and your financial circumstances.',
+    proc_tag:'How It Works', proc_h2:'Simple Steps to <em>Settlement</em>', proc_sub:'Our streamlined process means less paperwork, faster approvals, and more time for what matters most.',
+    p1h:'Free Consultation', p1p:'Discuss your goals, finances and timeframe with a dedicated broker.',
+    p2h:'Loan Comparison', p2p:'We search 50+ lenders and present the best-fit options for your situation.',
+    p3h:'Application & Approval', p3p:'We prepare and submit everything, keeping you updated throughout.',
+    p4h:'Settlement & Beyond', p4p:'We see you through to settlement — and review your loan annually.',
+    test_tag:'Client Reviews', test_h2:'What Our Clients <em>Say</em>', test_sub:'Over 3,800 Australians have trusted us with their home loan journey.',
+    t1q:'"AAA Finance made the whole process seamless. As a first home buyer I had no idea where to start — they walked me through every step and got me a rate I wouldn\'t have found on my own."',
+    t1d:'Sydney · First Home Buyer',
+    t2q:'"Refinancing saved us over $14,000 a year. Our broker spotted that we were paying too much and moved everything in under four weeks. Absolutely outstanding service."',
+    t2d:'Melbourne · Refinance',
+    t3q:'"I\'m self-employed and had been knocked back twice. AAA Finance knew exactly which lenders to approach and got my investment loan approved within days."',
+    t3d:'Brisbane · Investment Property',
+    cta_h2:'Ready to Find Your Perfect Loan?', cta_p:'Book a free, no-obligation consultation with one of our expert brokers today.', cta_btn:'Book Now — It\'s Free →',
+    con_tag:'Get In Touch', con_h2:'Let\'s Talk About Your Home Loan', con_p:'Our brokers are ready to help. Fill in the form and we\'ll be in touch within one business day.',
+    c_email_label:'Email', c_hours_label:'Hours', c_hours_val:'Mon – Fri 8:30am – 6:00pm',
+    fm_fname:'First Name', fm_lname:'Last Name', fm_email:'Email Address', fm_phone:'Phone Number', fm_purpose:'Loan Purpose', fm_amount:'Estimated Loan Amount', fm_msg:'Message (optional)', fm_submit:'Submit Enquiry',
+    ph_fname:'First name', ph_lname:'Last name', ph_phone:'04XX XXX XXX', ph_amount:'e.g. $650,000', ph_msg:'Tell us a bit about your situation...',
+    fo0:'Please select...', fo1:'First Home Purchase', fo2:'Investment Property', fo3:'Refinancing', fo4:'Construction Loan', fo5:'Commercial Finance', fo6:'Low Doc Loan', fo7:'Other',
+    foot_desc:'Australia\'s trusted mortgage brokers. Helping Australians secure the right home loan since 2010. We\'re on your side.',
+    foot_col1:'Loan Types', foot_col2:'Resources', foot_col3:'Company',
+    fr1:'Repayment Calculator', fr2:'Borrowing Power', fr3:'Stamp Duty Calculator', fr4:'First Home Owner Grant',
+    fc1:'About Us', fc2:'Meet the Team', fc3:'Client Stories', fc4:'Contact Us',
+    foot_copy:'© 2025 AAA Finance Service Pty Ltd',
+    fp1:'Privacy Policy', fp2:'Terms of Use', fp3:'Disclaimer',
+    term_years:' years', term_year:' year',
+  },
+  zh: {
+    nav_services:'贷款类型', nav_process:'服务流程', nav_calc:'还款计算', nav_reviews:'客户评价', nav_cta:'免费咨询',
+    hero_eyebrow:'澳洲持牌房贷顾问',
+    hero_h1:'您的置业<br><span class="accent">专业伙伴</span><br>成就未来。',
+    hero_sub:'对接50多家贷款机构，为首置业者、投资者和再融资客户量身定制最优方案 — 全程免费服务。',
+    hero_cta1:'预约免费咨询 →', hero_cta2:'计算还款金额',
+    trust2:'零中介费用', trust_free:'免费咨询', trust_fast:'快速预批',
+    stat1:'已安排贷款总额', stat2:'服务客户数量', stat3:'合作贷款机构', stat4:'年行业经验',
+    strip1:'首次置业', strip2:'投资物业', strip3:'再融资', strip4:'建筑贷款',
+    card_tag:'合作贷款机构', card_h3:'50+ 银行及贷款机构', rate_from:'对比利率低至', badge_label:'预批',
+    why_tag:'为何选择我们', why_h2:'我们为<em>您</em>服务，<br>而非银行',
+    why_p:'作为独立房贷顾问，我们唯一的责任就是为您找到最优贷款方案。我们对比数百种产品，代您谈判争取最佳条件 — 全程完全免费。',
+    f1h:'专业资深顾问', f1p:'我们经验丰富的顾问致力于为您的独特情况找到最具竞争力的贷款方案。',
+    f2h:'全市场对比', f2p:'我们对比50多家贷款机构，更多选择，更优利率。',
+    f3h:'全程跟进服务', f3p:'从预批到交割，再到贷款审查，每一步我们都在您身边。',
+    f4h:'零费用服务', f4p:'我们的服务完全免费，贷款成功后由贷款机构支付佣金。',
+    svc_tag:'贷款解决方案', svc_h2:'全方位<em>房贷服务</em>', svc_sub:'无论您是首次置业、扩大投资组合还是再融资，我们都有专为您定制的解决方案。',
+    s1h:'首次置业', s1p:'协助申请First Home Owner Grant，解析印花税优惠，全程陪伴指导，轻松实现置业梦想。',
+    s2h:'投资物业贷款', s2p:'优化贷款结构以最大化投资回报，利息抵税策略，负扣税方案，助您扩大投资组合。',
+    s3h:'再融资', s3p:'评估现有贷款利率，对比市场最优方案，每年可节省数千元利息支出。',
+    s4h:'建筑贷款', s4p:'分阶段提款结构，灵活配合建筑进程，适用于新建住宅、改建扩建及开发项目。',
+    s5h:'商业贷款', s5p:'商业地产购置、营运资金、设备融资，专业团队为您的业务增长提供资金支持。',
+    s6h:'低文件贷款', s6p:'自雇人士、新移民、非标准收入者专属方案，灵活审批，让更多人实现置业梦想。',
+    learn_more:'了解更多 →',
+    life_tag:'您的理想家园', life_h2:'找到心仪的家，<em>余下的</em><br>交给我们',
+    life_p1:'无论是温馨公寓、郊区家庭住宅还是投资房产，我们的专业顾问已帮助数千位澳洲华人将置业梦想变为现实。',
+    life_p2:'从第一次咨询到拿到钥匙的那一天，我们全程陪伴 — 专业建议、快速批核、零中介费用。',
+    calc_tag:'还款计算器', calc_h2:'预估您的<em>每月还款</em>',
+    calc_p:'使用我们的计算器快速了解还款情况。如需个性化评估，请预约免费咨询。',
+    cf1:'参考利率低至 5.74% p.a.', cf2:'最长30年贷款期限', cf3:'本息同还或纯利息还款方式', cf4:'固定、浮动或组合利率选择',
+    cl1:'贷款金额', cl2:'贷款年限', cl3:'年利率', co1:'预估月供', co2:'利息总额',
+    calc_note:'* 以上数据仅供参考，实际还款金额以贷款机构最终审批为准。',
+    proc_tag:'服务流程', proc_h2:'简单四步，<em>轻松获批</em>', proc_sub:'我们的高效流程让您减少繁琐手续，更快获批，专注于最重要的事。',
+    p1h:'免费咨询', p1p:'与专业顾问沟通您的置业目标和财务状况。',
+    p2h:'方案比较', p2p:'对比50多家机构，为您呈现最适合的方案选择。',
+    p3h:'提交申请', p3p:'协助准备所有文件，代您跟进审批进度，全程更新状态。',
+    p4h:'成功获批', p4p:'全程陪同至交割完成，并定期审查您的贷款方案。',
+    test_tag:'客户心声', test_h2:'客户这样<em>评价我们</em>', test_sub:'超过3,800位客户选择了我们的专业服务。',
+    t1q:'"卓越金融让整个流程非常顺畅。作为首次置业者，我完全不知从何入手 — 他们一步步引导我，最终为我争取到自己找不到的好利率。"',
+    t1d:'悉尼 · 首次置业',
+    t2q:'"再融资让我们每年节省超过1.4万元。顾问主动发现我们多付利息的问题，四周内完成全部流程，服务非常出色。"',
+    t2d:'墨尔本 · 再融资',
+    t3q:'"我是自雇业主，曾被两家银行拒绝。AAA Finance清楚知道应该联系哪些贷款机构，几天内就帮我批核了投资贷款。"',
+    t3d:'布里斯班 · 投资置业',
+    cta_h2:'准备好找到您的理想贷款了吗？', cta_p:'立即预约免费咨询，我们的专业顾问将尽快与您联系。', cta_btn:'立即预约 — 完全免费 →',
+    con_tag:'联系我们', con_h2:'让我们谈谈您的房贷需求', con_p:'我们的顾问随时为您服务，填写表格后我们将在一个工作日内与您联系。',
+    c_email_label:'邮箱', c_hours_label:'服务时间', c_hours_val:'周一至周五 8:30am – 6:00pm',
+    fm_fname:'名', fm_lname:'姓', fm_email:'电子邮箱', fm_phone:'联系电话', fm_purpose:'咨询类型', fm_amount:'预估贷款金额', fm_msg:'留言（选填）', fm_submit:'提交咨询',
+    ph_fname:'您的名', ph_lname:'您的姓', ph_phone:'04XX XXX XXX', ph_amount:'例：$650,000', ph_msg:'请简要描述您的需求...',
+    fo0:'请选择...', fo1:'首次置业', fo2:'投资物业', fo3:'再融资', fo4:'建筑贷款', fo5:'商业贷款', fo6:'低文件贷款', fo7:'其他',
+    foot_desc:'澳洲专业房贷顾问，自2010年起为华人社区提供专业、透明的房贷服务。',
+    foot_col1:'贷款类型', foot_col2:'实用工具', foot_col3:'关于我们',
+    fr1:'还款计算器', fr2:'借贷能力评估', fr3:'印花税计算器', fr4:'首置业主资助',
+    fc1:'公司介绍', fc2:'我们的团队', fc3:'客户案例', fc4:'联系我们',
+    foot_copy:'© 2025 AAA Finance Service Pty Ltd',
+    fp1:'隐私政策', fp2:'使用条款', fp3:'免责声明',
+    term_years:' 年', term_year:' 年',
+  }
+};
+
+let currentLang = 'en';
+
+function setLanguage(lang) {
+  currentLang = lang;
+  const t = translations[lang];
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+
+  // Fade out
+  document.body.classList.add('lang-switching');
+
+  setTimeout(() => {
+    // Update all text elements
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) {
+        el.innerHTML = t[key];
+      }
+    });
+
+    // Update placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (t[key] !== undefined) {
+        el.placeholder = t[key];
+      }
+    });
+
+    // Update page title
+    document.title = lang === 'zh'
+      ? 'AAA Finance Service | 澳洲专业房贷顾问'
+      : 'AAA Finance Service | Australia\'s Trusted Mortgage Brokers';
+
+    // Update calc display
+    recalc();
+
+    document.body.classList.remove('lang-switching');
+  }, 180);
+
+  // Update toggle buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
+
+  // Save preference
+  try { localStorage.setItem('aaa-lang', lang); } catch(e) {}
 }
 
+// Language toggle click handler
+document.getElementById('langToggle').addEventListener('click', function(e) {
+  const btn = e.target.closest('.lang-btn');
+  if (btn) setLanguage(btn.getAttribute('data-lang'));
+});
+
+// ── CALCULATOR ──
+function fmtAUD(n) { return '$' + Math.round(n).toLocaleString('en-AU'); }
+
 function recalc() {
-  var P = +document.getElementById('e-loan').value;
-  var y = +document.getElementById('e-term').value;
-  var r = +document.getElementById('e-rate').value;
+  const P = +document.getElementById('e-loan').value;
+  const y = +document.getElementById('e-term').value;
+  const r = +document.getElementById('e-rate').value;
+  const t = translations[currentLang];
 
   document.getElementById('e-loan-display').textContent = fmtAUD(P);
-  document.getElementById('e-term-display').textContent = y + (y === 1 ? ' year' : ' years');
+  document.getElementById('e-term-display').textContent = y + (y === 1 ? t.term_year : t.term_years);
   document.getElementById('e-rate-display').textContent = r.toFixed(2) + '%';
 
-  var n = y * 12;
-  var ir = r / 100 / 12;
-  var m = ir === 0 ? P / n : P * ir * Math.pow(1 + ir, n) / (Math.pow(1 + ir, n) - 1);
+  const n = y * 12;
+  const ir = r / 100 / 12;
+  const m = ir === 0 ? P / n : P * ir * Math.pow(1+ir,n) / (Math.pow(1+ir,n)-1);
 
   document.getElementById('e-monthly').textContent = fmtAUD(m);
   document.getElementById('e-interest').textContent = fmtAUD(m * n - P);
 }
 
-['e-loan', 'e-term', 'e-rate'].forEach(function(id) {
+['e-loan','e-term','e-rate'].forEach(id => {
   document.getElementById(id).addEventListener('input', recalc);
 });
-
 recalc();
-</script>
 
+// Form submit
+document.getElementById('formSubmit').addEventListener('click', function() {
+  const msg = currentLang === 'zh' ? '✓ 已提交，我们将尽快联系您！' : '✓ Submitted — we\'ll be in touch soon!';
+  this.textContent = msg;
+  this.disabled = true;
+  this.style.background = '#1D9E75';
+});
+
+// Load saved language preference
+try {
+  const saved = localStorage.getItem('aaa-lang');
+  if (saved && saved !== 'en') setLanguage(saved);
+} catch(e) {}
+</script>
 </body>
 </html>
